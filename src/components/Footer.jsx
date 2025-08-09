@@ -1,7 +1,7 @@
 export default function Footer() {
     return (
-        <footer className="shadow-sm w-full">
-            <div className="bg-gray-800 w-full mx-auto p-6 text-center space-y-2">
+        <footer className="bg-gray-800 shadow-sm w-full">
+            <div className="w-11/12 mx-auto p-6 text-center space-y-2">
                 <p className="text-sm text-gray-400">
                     <span className="font-medium text-gray-300">For Inquiries:</span>
                 </p>

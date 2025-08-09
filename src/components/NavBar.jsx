@@ -2,7 +2,6 @@ import { NavLink, useNavigate } from "react-router-dom"
 import { useAuth } from "../hooks/AuthContext"
 import { handleLogOut } from "../api/api";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import logo from "../assets/logo.png";
 import { useState } from "react";
 
 export default function NavBar() {
@@ -24,10 +23,12 @@ export default function NavBar() {
                 navigate("/login")
             }
         }).catch(err => console.log(err));
+        toggelMenu()
     }
 
     const login = () => {
         navigate("/login", { replace: true })
+        toggelMenu()
     }
 
     return (
@@ -35,7 +36,7 @@ export default function NavBar() {
             <div className="flex items-center justify-between w-11/12 mx-auto">
                 <div>
                     <img
-                        src={logo}
+                        src="https://s6.imgcdn.dev/YCppPi.png"
                         alt="Aorus Logo"
                         className="w-10 md:w-16 object-contain"
                     />
@@ -58,10 +59,11 @@ export default function NavBar() {
             {openMenu && (
                 <div className="md:hidden flex flex-col items-center gap-4 p-4">
                     <ul className="flex flex-col items-center gap-4 font-medium text-gray-800">
-                        {!isAuthenticated && <><NavLink to="/"><li className="cursor-pointer hover:text-green-600 transition">Home</li></NavLink>
-                            <NavLink to="/teams"><li className="cursor-pointer hover:text-green-600 transition">Teams</li></NavLink></>}
-                        {isAuthenticated && <NavLink to="/dashboard"><li className="cursor-pointer hover:text-green-600 transition">Dashboard</li></NavLink>}
-                        <NavLink to="/guidelines"><li className="cursor-pointer hover:text-green-600 transition">Guidelines</li></NavLink>
+                        {!isAuthenticated && <>
+                            <NavLink onClick={toggelMenu} to="/"><li className="cursor-pointer hover:text-green-600 transition">Home</li></NavLink>
+                            <NavLink onClick={toggelMenu} to="/teams"><li className="cursor-pointer hover:text-green-600 transition">Teams</li></NavLink></>}
+                        {isAuthenticated && <NavLink onClick={toggelMenu} to="/dashboard"><li className="cursor-pointer hover:text-green-600 transition">Dashboard</li></NavLink>}
+                        <NavLink onClick={toggelMenu} to="/guidelines"><li className="cursor-pointer hover:text-green-600 transition">Guidelines</li></NavLink>
                     </ul>
                     {isAuthenticated ? <button onClick={logout} className="cursor-pointer bg-gray-900 px-4 py-2 text-xs rounded-md text-white uppercase tracking-wide hover:bg-green-600 transition">
                         logout

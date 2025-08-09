@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import img from "../assets/coder.webp"
 import StatsPanel from "../components/StatsPanel"
 import { ClockIcon, CurrencyDollarIcon, UsersIcon } from "@heroicons/react/24/outline";
 
@@ -40,7 +39,7 @@ export default function Home() {
                     <StatsPanel />
                 </div>
                 <img
-                    src={img}
+                    src="https://s6.imgcdn.dev/YIDDZH.webp"
                     alt="Leafs"
                     className="w-full h-48 object-cover sm:h-screen sm:w-4/12"
                 />
