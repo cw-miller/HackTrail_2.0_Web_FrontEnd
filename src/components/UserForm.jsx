@@ -36,7 +36,7 @@ export default function UserForm({ members, teamId }) {
 
     const handleFormSubmit = async (e) => {
         e.preventDefault();
-        const validationErrors = await validateForm(userForm);
+        const validationErrors = await validateForm(userForm, true);
         setErrors(validationErrors);
 
         const levelInstances = members.filter(mem => mem.level == userForm.level);
@@ -94,6 +94,7 @@ export default function UserForm({ members, teamId }) {
                     value={userForm.name}
                     onChange={handleInputChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="name"
                 />
                 {errors.name && <p className="text-sm text-red-600 mt-1">{errors.name}</p>}
             </div>
@@ -106,7 +107,8 @@ export default function UserForm({ members, teamId }) {
                     value={userForm.email}
                     onChange={handleInputChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
-                />
+                    placeholder="name_xxxxxxxx@fot.ruh.ac.lk"
+                    />
                 {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
             </div>
 
@@ -118,6 +120,7 @@ export default function UserForm({ members, teamId }) {
                     value={userForm.tg}
                     onChange={handleInputChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="TG/xxxx/xxxx"
                 />
                 {errors.tg && <p className="text-sm text-red-600 mt-1">{errors.tg}</p>}
             </div>
@@ -164,13 +167,14 @@ export default function UserForm({ members, teamId }) {
                     value={userForm.phone_no}
                     onChange={handleInputChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="07x xxx xxx"
                 />
                 {errors.phone_no && <p className="text-sm text-red-600 mt-1">{errors.phone_no}</p>}
             </div>
 
             <button
                 type="submit"
-                className="w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-md transition duration-300"
+                className="cursor-pointer w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-md transition duration-300"
             >
                 Register
             </button>

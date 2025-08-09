@@ -80,6 +80,7 @@ export default function TeamForm({ members, setMembers, memberForm, setMemberFor
                     value={memberForm.name}
                     onChange={handleFormChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="name"
                 />
                 {errors.name && <p className="text-sm text-red-600 mt-1">{errors.name}</p>}
             </div>
@@ -91,6 +92,7 @@ export default function TeamForm({ members, setMembers, memberForm, setMemberFor
                     value={memberForm.email}
                     onChange={handleFormChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="name_xxxxxxxx@fot.ruh.ac.lk"
                 />
                 {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
             </div>
@@ -102,6 +104,7 @@ export default function TeamForm({ members, setMembers, memberForm, setMemberFor
                     value={memberForm.tg}
                     onChange={handleFormChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="TG/xxxx/xxxx"
                 />
                 {errors.tg && <p className="text-sm text-red-600 mt-1">{errors.tg}</p>}
             </div>
@@ -145,6 +148,7 @@ export default function TeamForm({ members, setMembers, memberForm, setMemberFor
                     value={memberForm.phone_no}
                     onChange={handleFormChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
+                    placeholder="07x xxx xxx"
                 />
                 {errors.phone_no && <p className="text-sm text-red-600 mt-1">{errors.phone_no}</p>}
             </div>

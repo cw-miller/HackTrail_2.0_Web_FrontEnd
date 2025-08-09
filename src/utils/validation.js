@@ -33,8 +33,6 @@ const validateForm = async (form, onEdit) => {
     err.email = "Enter a valid email";
   } else {
     if (onEdit) {
-      console.log(onEdit);
-      
       try {
         const res = await userExistsByEmail(form.email);
         if (res?.userExist) {

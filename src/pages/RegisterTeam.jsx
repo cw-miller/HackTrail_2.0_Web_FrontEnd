@@ -94,7 +94,7 @@ export default function RegisterTeam() {
                     disabled={members.length < 3}
                     type="button"
                     onClick={handleRegisterTeam}
-                    className={`px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${members.length < 3
+                    className={`cursor-pointer px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${members.length < 3
                         ? "bg-gray-400 cursor-not-allowed"
                         : "bg-green-600 hover:bg-green-700"
                         }`}
