@@ -40,7 +40,7 @@ export default function App() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto font-open-sans">
+    <div className="max-w-8xl mx-auto font-open-sans">
       <RouterProvider router={router} />
     </div>
   )

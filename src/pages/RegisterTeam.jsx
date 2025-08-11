@@ -19,6 +19,16 @@ export default function RegisterTeam() {
         phone_no: ""
     });
 
+
+    const [errors, setErrors] = useState({
+        name: "",
+        email: "",
+        tg: "",
+        level: "",
+        gender: "",
+        phone_no: ""
+    })
+
     const [editingIndex, setEditingIndex] = useState(null);
 
     useEffect(() => {
@@ -34,7 +44,39 @@ export default function RegisterTeam() {
 
 
     const handleRegisterTeam = () => {
+        
+        const levelCount = members.reduce((acc, mem) => {
+            acc[mem.level] = (acc[mem.level] || 0) + 1;
+            return acc;
+        }, {});
+
+        if (Object.values(levelCount).some(count => count > 2)) {
+            setErrors({
+                ...errors,
+                level: "There can be only maximum 2 members from each level"
+            });
+            return;
+        }
+
+
         if (members.length > 2) {
+
+            const genderCount = members.reduce((acc, { gender }) => {
+                if (gender === "M" || gender === "F") {
+                    acc[gender] = (acc[gender] || 0) + 1;
+                }
+                return acc;
+            }, {});
+
+            if (genderCount.M == 4 || genderCount.F == 4) {
+                setErrors({
+                    ...setErrors,
+                    gender: "The gender ratio should be 2:3 or 3:2"
+                })
+                return
+            }
+
+
             const team = {
                 team_id: generateTeamId(),
                 members: members
@@ -64,7 +106,9 @@ export default function RegisterTeam() {
         setMemberForm,
         editingIndex,
         setEditingIndex,
-        admin: false
+        admin: false,
+        errors,
+        setErrors
     }
 
     const teamMemPrpos = {

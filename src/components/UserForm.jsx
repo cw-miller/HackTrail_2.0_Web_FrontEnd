@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 
 export default function UserForm({ members, teamId }) {
-    const navigate =  useNavigate();
+    const navigate = useNavigate();
 
     const [userForm, setUserForm] = useState({
         name: "",
@@ -49,6 +49,20 @@ export default function UserForm({ members, teamId }) {
             return
         }
 
+        const genderCount = members.reduce((acc, { gender }) => {
+            if (gender === "M" || gender === "F") {
+                acc[gender] = (acc[gender] || 0) + 1;
+            }
+            return acc;
+        }, {});
+
+        if ((genderCount.M == 3 &&userForm.gender == "M") || (genderCount.F == 3 &&userForm.gender == "F")) {
+            setErrors({
+                ...setErrors,
+                gender: "The gender ratio should be 2:3 or 3:2"
+            })
+            return
+        }
 
         if (Object.keys(validationErrors).length === 0) {
             const newUser = {
@@ -108,7 +122,7 @@ export default function UserForm({ members, teamId }) {
                     onChange={handleInputChange}
                     className="bg-green-50 border border-gray-300 text-gray-900 text-sm rounded-md focus:ring-green-400 focus:border-green-400 block w-full p-3"
                     placeholder="name_xxxxxxxx@fot.ruh.ac.lk"
-                    />
+                />
                 {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
             </div>
 

@@ -6,11 +6,23 @@ export default function Footer() {
                     <span className="font-medium text-gray-300">For Inquiries:</span>
                 </p>
 
-                <p className="text-sm text-gray-400">
-                    WhatsApp:{" "}
+                <div className="space-y-2">
+                    <p className="text-sm text-gray-400">
+                    Asela:{" "}
                     <a
                         href="https://wa.me/94786268640"
-                        className="hover:underline text-blue-400"
+                        className="inline-block hover:underline text-blue-400"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        077 124 2254
+                    </a>
+                </p>
+                <p className="text-sm text-gray-400">
+                    Chirath:{" "}
+                    <a
+                        href="https://wa.me/94786268640"
+                        className="inline-block hover:underline text-blue-400"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
@@ -18,13 +30,20 @@ export default function Footer() {
                     </a>
                 </p>
 
+                </div>
                 <p className="text-sm text-gray-400">
                     Email:{" "}
                     <a
-                        href="mailto:chirathwijesinghe123@gmail.com"
-                        className="hover:underline text-blue-400"
+                        href="mailto:ictscruh@gmail.com"
+                        className="inline-block mr-2.5 hover:underline text-blue-400"
                     >
-                        chirathwijesinghe123@gmail.com
+                        ictscruh@gmail.com
+                    </a>
+                    <a
+                        href="mailto:ictsc@fot.ruh.ac.lk"
+                        className="inline-block hover:underline text-blue-400"
+                    >
+                        ictsc@fot.ruh.ac.lk
                     </a>
                 </p>
 

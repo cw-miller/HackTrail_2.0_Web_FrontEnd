@@ -19,6 +19,16 @@ export default function UpdateTeam() {
         phone_no: ""
     });
 
+
+    const [errors, setErrors] = useState({
+        name: "",
+        email: "",
+        tg: "",
+        level: "",
+        gender: "",
+        phone_no: ""
+    })
+
     useEffect(() => {
         getTeam(teamId)
             .then(team => {
@@ -29,6 +39,36 @@ export default function UpdateTeam() {
 
 
     const handleUpdateTeam = () => {
+        
+        const levelCount = members.reduce((acc, mem) => {
+            acc[mem.level] = (acc[mem.level] || 0) + 1;
+            return acc;
+        }, {});
+
+        if (Object.values(levelCount).some(count => count > 2)) {
+            setErrors({
+                ...errors,
+                level: "There can be only maximum 2 members from each level"
+            });
+            return;
+        }
+
+
+        const genderCount = members.reduce((acc, { gender }) => {
+            if (gender === "M" || gender === "F") {
+                acc[gender] = (acc[gender] || 0) + 1;
+            }
+            return acc;
+        }, {});
+
+        if (genderCount.M == 4 || genderCount.F == 4) {
+            setErrors({
+                ...setErrors,
+                gender: "The gender ratio should be 2:3 or 3:2"
+            })
+            return
+        }
+
         const team = {
             members: members
         };
@@ -54,7 +94,9 @@ export default function UpdateTeam() {
         setMemberForm,
         editingIndex,
         setEditingIndex,
-        admin : true
+        admin: true,
+        errors,
+        setErrors
     }
 
     const teamMemPrpos = {
@@ -81,12 +123,12 @@ export default function UpdateTeam() {
 
                 <div className="text-center my-6">
                     <button
-                    type="button"
-                    onClick={handleUpdateTeam}
-                    className="mx-auto px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 bg-green-600 hover:bg-green-700 cursor-pointer"
-                >
-                    Update Team
-                </button>
+                        type="button"
+                        onClick={handleUpdateTeam}
+                        className="mx-auto px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 bg-green-600 hover:bg-green-700 cursor-pointer"
+                    >
+                        Update Team
+                    </button>
                 </div>
 
                 {members.length == 5 && (

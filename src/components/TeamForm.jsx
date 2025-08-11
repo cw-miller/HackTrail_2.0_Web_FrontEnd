@@ -1,7 +1,7 @@
-import { useState } from "react";
+// import { useState } from "react";
 import { validateForm } from "../utils/validation";
 
-export default function TeamForm({ members, setMembers, memberForm, setMemberForm, editingIndex, setEditingIndex, admin }) {
+export default function TeamForm({ errors, setErrors, members, setMembers, memberForm, setMemberForm, editingIndex, setEditingIndex, admin }) {
     const handleFormChange = (e) => {
         const { name, value } = e.target;
         setMemberForm(prev => ({
@@ -10,30 +10,10 @@ export default function TeamForm({ members, setMembers, memberForm, setMemberFor
         }));
     };
 
-    const [errors, setErrors] = useState({
-        name: "",
-        email: "",
-        tg: "",
-        level: "",
-        gender: "",
-        phone_no: ""
-    })
-
     const handleAddMember = async (e) => {
         e.preventDefault();
         const validationErrors = admin ? await validateForm(memberForm, false) : await validateForm(memberForm, true);
         setErrors(validationErrors);
-
-        const levelInstances = members.filter(mem => mem.level == memberForm.level);
-
-        if (levelInstances.length > 1) {
-            setErrors({
-                ...setErrors,
-                level: "There can be only maximum 2 members from each level"
-            })
-            return
-        }
-
 
         if (Object.keys(validationErrors).length === 0) {
 
