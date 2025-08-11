@@ -40,7 +40,7 @@ export default function GuideLines() {
                         <span className="font-semibold text-gray-900">Telephone Requirement:</span> You must register with a valid mobile number that is reachable via WhatsApp.
                     </li>
                     <li>
-                        <span className="font-semibold text-gray-900">TG Number Requirement:</span> You must provide a valid TG number assigned by the Faculty of Technology (e.g., <code>TG2021001</code>).
+                        <span className="font-semibold text-gray-900">TG Number Requirement:</span> You must provide a valid TG number assigned by the Faculty of Technology (e.g., <code>TG/2021/001</code>).
                     </li>
                     <li>
                         <span className="font-semibold text-gray-900">Academic Level Diversity:</span> Each team must include members from at least <strong>three different academic levels</strong>. A maximum of 3 members can be from the same level, and the remaining 2 must be from two other different levels.

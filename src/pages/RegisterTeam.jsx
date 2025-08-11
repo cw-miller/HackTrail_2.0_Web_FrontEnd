@@ -44,7 +44,7 @@ export default function RegisterTeam() {
 
 
     const handleRegisterTeam = () => {
-        
+
         const levelCount = members.reduce((acc, mem) => {
             acc[mem.level] = (acc[mem.level] || 0) + 1;
             return acc;
@@ -119,10 +119,10 @@ export default function RegisterTeam() {
     }
 
     return (
-        <div className="mb-20 mt-30 w-11/12 mx-auto">
+        <div className="flex items-center flex-col mb-20 mt-30 w-11/12 mx-auto">
             <button
                 onClick={() => navigate("/guidelines")}
-                className="px-4 py-2 mb-6 bg-green-600 font-semibold text-white text-sm rounded hover:bg-green-700 transition transition-300 cursor-pointer"
+                className="px-6 py-3 mb-6 bg-green-600 font-semibold text-white rounded hover:bg-green-700 transition transition-300 cursor-pointer"
             >
                 Guidelines
             </button>

@@ -62,7 +62,7 @@ const validateForm = async (form, onEdit) => {
 
   if (Object.keys(err).length === 0) {
     const [_, tgYearFromEmail, tgFromEmail] =
-      form.email.match(/_(\d{4})(\d{4})@/) || [];
+      form.email.match(/_(\d{4})(\d{3,4})@/) || [];
     const tgYearFromTGNumber = () => form.tg.split("/")[1];
     const tgFromTGNumber = () => form.tg.split("/")[2];
     const tgYearFromLevel = levels[form.level];
@@ -85,8 +85,8 @@ const validateForm = async (form, onEdit) => {
 };
 
 const validatePhoneNo = (num) => /^07[0-9]{8}$/.test(num);
-const validateTGNumber = (tg) => /^TG\/\d{4}\/\d{4}$/.test(tg);
+const validateTGNumber = (tg) => /^TG\/\d{4}\/\d{3,4}$/.test(tg);
 const validateEmail = (email) =>
-  /^[a-zA-Z]+_\d{8}@fot\.ruh\.ac\.lk$/.test(email);
+  /^[a-zA-Z]+_\d{7,8}@fot\.ruh\.ac\.lk$/.test(email);
 
 export { validateForm, validateLoginForm };

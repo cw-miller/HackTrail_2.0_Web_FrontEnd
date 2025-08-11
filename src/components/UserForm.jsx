@@ -99,7 +99,7 @@ export default function UserForm({ members, teamId }) {
 
 
     return (
-        <form onSubmit={handleFormSubmit} className="max-w-xl mx-auto rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 space-y-6 bg-white p-8">
+        <form onSubmit={handleFormSubmit} className="max-w-xl w-full mx-auto rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 space-y-6 bg-white p-8">
             <div>
                 <label className="block mb-1 text-sm font-medium text-gray-700">Name</label>
                 <input
