@@ -26,6 +26,9 @@ export default function GuideLines() {
                     <li>
                         <span className="font-semibold text-gray-900">Time Management:</span> All teams must strictly adhere to the event schedule and timers.
                     </li>
+                    <li>
+                        <span className="font-semibold text-gray-900">Equipment and Internet:</span> Be sure to bring your own internet source and any other necessary equipment.
+                    </li>
                 </ul>
             </section>
 
