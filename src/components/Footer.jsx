@@ -4,7 +4,7 @@ export default function Footer() {
     return (
         <footer className="bg-gray-800 shadow-sm w-full">
             <div className="w-11/12 mx-auto p-6 text-center space-y-2.5">
-            <img className="w-28 md:w-32 mx-auto" src={logo} alt="" srcset="" />
+            <img className="w-28 md:w-32 mx-auto" src={logo} alt="ICTSC Logo" />
                 <p className="text-sm text-gray-400">
                     <span className="font-medium text-gray-300">For Inquiries:</span>
                 </p>
