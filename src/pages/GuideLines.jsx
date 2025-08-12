@@ -100,6 +100,60 @@ export default function GuideLines() {
                 </ul>
             </section>
 
+            <section className="bg-green-50 rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 p-6 mb-12">
+                <h3 className="text-2xl font-semibold mb-4 text-gray-900">Inquiries For Registration</h3>
+                <p className="mb-4 text-gray-700">
+                    For any of the following, please contact the coordinators below:
+                </p>
+                <ul className="list-decimal space-y-2 text-gray-800 ml-5">
+                    <li>Changing your registered team</li>
+                    <li>Updating or replacing a team member</li>
+                    <li>Assistance with the registration process</li>
+                    <li>General event-related questions</li>
+                </ul>
+                <div className="mt-5 space-y-3">
+                    <p>
+                        <span className="font-semibold text-gray-900">Asela:</span>{" "}
+                        <a
+                            href="https://wa.me/94771242254"
+                            className="inline-block hover:underline text-blue-500"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            077 124 2254
+                        </a>
+                    </p>
+                    <p>
+                        <span className="font-semibold text-gray-900">Chirath:</span>{" "}
+                        <a
+                            href="https://wa.me/94786268640"
+                            className="inline-block hover:underline text-blue-500"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            078 626 8640
+                        </a>
+                    </p>
+                    <p>
+                        <span className="font-semibold text-gray-900">Email:</span>{" "}
+                        <a
+                            href="mailto:ictscruh@gmail.com"
+                            className="inline-block hover:underline text-blue-500"
+                        >
+                            icscruh@gmail.com
+                        </a>
+                        {" , "}
+                        <a
+                            href="mailto:ictsc@fot.ruh.ac.lk"
+                            className="inline-block hover:underline text-blue-500"
+                        >
+                            ictsc@fot.ruh.ac.lk
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+
         </div>
     );
 }
