@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { registerTeam, fetchTeams } from "../api/api";
 import TeamMembers from "../components/TeamMembers";
-import TeamForm from "../components/TeamForm"
+import TeamForm from "../components/TeamForm";
 import { useNavigate } from "react-router-dom";
-
-
 
 export default function RegisterTeam() {
     const navigate = useNavigate();
     const [members, setMembers] = useState([]);
     const [registeredTeamIds, setRegisteredTeamIds] = useState([]);
+    const [isRegistering, setIsRegistering] = useState(false);
     const [memberForm, setMemberForm] = useState({
         name: "",
         email: "",
@@ -18,8 +17,6 @@ export default function RegisterTeam() {
         gender: "",
         phone_no: ""
     });
-
-
     const [errors, setErrors] = useState({
         name: "",
         email: "",
@@ -27,8 +24,7 @@ export default function RegisterTeam() {
         level: "",
         gender: "",
         phone_no: ""
-    })
-
+    });
     const [editingIndex, setEditingIndex] = useState(null);
 
     useEffect(() => {
@@ -42,8 +38,8 @@ export default function RegisterTeam() {
             });
     }, []);
 
-
     const handleRegisterTeam = () => {
+        setIsRegistering(true);
 
         const levelCount = members.reduce((acc, mem) => {
             acc[mem.level] = (acc[mem.level] || 0) + 1;
@@ -55,12 +51,11 @@ export default function RegisterTeam() {
                 ...errors,
                 level: "There can be only maximum 2 members from each level"
             });
+            setIsRegistering(false);
             return;
         }
 
-
         if (members.length > 2) {
-
             const genderCount = members.reduce((acc, { gender }) => {
                 if (gender === "M" || gender === "F") {
                     acc[gender] = (acc[gender] || 0) + 1;
@@ -68,14 +63,14 @@ export default function RegisterTeam() {
                 return acc;
             }, {});
 
-            if (genderCount.M == 4 || genderCount.F == 4) {
+            if (genderCount.M === 4 || genderCount.F === 4) {
                 setErrors({
-                    ...setErrors,
+                    ...errors,
                     gender: "The gender ratio should be 2:3 or 3:2"
-                })
-                return
+                });
+                setIsRegistering(false);
+                return;
             }
-
 
             const team = {
                 team_id: generateTeamId(),
@@ -85,10 +80,14 @@ export default function RegisterTeam() {
             registerTeam(team)
                 .then(res => {
                     console.log(res);
-                    navigate("/teams")
-                }).catch(err => {
+                    navigate("/teams");
+                })
+                .catch(err => {
                     console.error(err);
+                    setIsRegistering(false);
                 });
+        } else {
+            setIsRegistering(false);
         }
     };
 
@@ -109,14 +108,14 @@ export default function RegisterTeam() {
         admin: false,
         errors,
         setErrors
-    }
+    };
 
     const teamMemPrpos = {
         members,
         setMemberForm,
         setMembers,
-        setEditingIndex,
-    }
+        setEditingIndex
+    };
 
     return (
         <div className="flex items-center flex-col mb-20 mt-30 w-11/12 mx-auto">
@@ -126,7 +125,7 @@ export default function RegisterTeam() {
             >
                 Guidelines
             </button>
-            <h2 className="text-3xl font-bold mb-8 text-center  text-gray-900">Team Registration</h2>
+            <h2 className="text-3xl font-bold mb-8 text-center text-gray-900">Team Registration</h2>
             {registeredTeamIds.length < 15 ? (
                 <TeamForm {...teamFormProps} />
             ) : (
@@ -135,15 +134,16 @@ export default function RegisterTeam() {
 
             <div className="my-6 text-center">
                 <button
-                    disabled={members.length < 3}
+                    disabled={members.length < 3 || isRegistering}
                     type="button"
                     onClick={handleRegisterTeam}
-                    className={`cursor-pointer px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${members.length < 3
-                        ? "bg-gray-400 cursor-not-allowed"
-                        : "bg-green-600 hover:bg-green-700"
-                        }`}
+                    className={`cursor-pointer px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${
+                        members.length < 3 || isRegistering
+                            ? "bg-gray-400 cursor-not-allowed"
+                            : "bg-green-600 hover:bg-green-700"
+                    }`}
                 >
-                    Register Team
+                    {isRegistering ? "Registering..." : "Register Team"}
                 </button>
 
                 {members.length < 3 && (
@@ -152,7 +152,7 @@ export default function RegisterTeam() {
                     </p>
                 )}
 
-                {members.length == 5 && (
+                {members.length === 5 && (
                     <p className="mt-2 text-sm text-gray-600">
                         Team has no empty slots
                     </p>

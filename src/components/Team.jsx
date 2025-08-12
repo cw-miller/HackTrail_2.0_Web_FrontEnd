@@ -38,7 +38,6 @@ export default function Team(props) {
                 <td className="p-2">Empty</td>
             </tr>
         )
-
     }
 
     const applyTeam = () => {
@@ -52,12 +51,12 @@ export default function Team(props) {
     const handleDelete = () => {
         deleteTeam(props.team_id).then(res => {
             console.log(res.data);
-            window.location.reload();
+            navigate("/dashboard", { replace: true });
         }).catch(err => console.log(err));
     }
 
     return (
-        <div className="p-4 h-full z-10 bg-white rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 hover:scale-105 transform transition-transform duration-300">
+        <div className="p-4 h-full z-10 bg-white rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15">
             <h2 className="text-lg capitalize text-gray-700 font-semibold mb-4">Team {props.team_id}</h2>
             {props.admin && <div className="flex w-1/2 my-3.5">
                 <button onClick={handleEdit} className="flex-1 px-4 py-2 bg-gray-600 text-white text-sm rounded hover:bg-gray-700 transition cursor-pointer" >Edit</button>
@@ -93,7 +92,6 @@ export default function Team(props) {
                             </a>
                         </p>
                     </div>
-
                 )}
                 {EmpSlots.length > 0 && !props.admin && <button className="px-4 py-2 bg-green-600 text-white text-sm rounded hover:bg-green-700 transition cursor-pointer" onClick={applyTeam} >Apply</button>}
             </div>
