@@ -29,6 +29,10 @@ export default function GuideLines() {
                     <li>
                         <span className="font-semibold text-gray-900">Equipment and Internet:</span> Be sure to bring your own internet source and any other necessary equipment.
                     </li>
+                    <li>
+                        <span className="font-semibold text-gray-900">Registration Fee:</span> A fee of 200 Rs is required to complete the team registration process.
+                    </li>
+
                 </ul>
             </section>
 
