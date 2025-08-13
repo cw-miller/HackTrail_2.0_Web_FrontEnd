@@ -51,7 +51,7 @@ export default function Team(props) {
     const handleDelete = () => {
         deleteTeam(props.team_id).then(res => {
             console.log(res.data);
-            navigate("/dashboard", { replace: true });
+            window.location.reload();
         }).catch(err => console.log(err));
     }
 
