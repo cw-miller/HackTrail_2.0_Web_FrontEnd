@@ -50,7 +50,8 @@ export default function GuideLines() {
                         <span className="font-semibold text-gray-900">TG Number Requirement:</span> You must provide a valid TG number assigned by the Faculty of Technology (e.g., <code>TG/2021/001</code>).
                     </li>
                     <li>
-                        <span className="font-semibold text-gray-900">Academic Level Diversity:</span> Each team must include members from at least <strong>three different academic levels</strong>. A maximum of 3 members can be from the same level, and the remaining 2 must be from two other different levels.
+                        <span className="font-semibold text-gray-900">Academic Level Diversity:</span>
+                        Each team must include members from at least <strong>three different academic levels</strong>. A maximum of 2 members can be from the same level.
                         <ul className="list-disc ml-6 mt-2 space-y-1">
                             <li><strong>Level 0:</strong> Batch 9</li>
                             <li><strong>Level 1:</strong> Batch 8</li>
@@ -58,6 +59,9 @@ export default function GuideLines() {
                             <li><strong>Level 3:</strong> Batch 6</li>
                             <li><strong>Level 4:</strong> Batch 5</li>
                         </ul>
+                        <p className="mt-2 text-gray-700">
+                            <strong>Example:</strong> 2 members from Level 2, 2 members from Level 3, and 1 member from Level 1.
+                        </p>
                     </li>
                     <li>
                         <span className="font-semibold text-gray-900">Gender Ratio:</span> Teams must follow either a <strong>2:3 or 3:2</strong> ratio of boys to girls (or vice versa).
@@ -89,7 +93,7 @@ export default function GuideLines() {
                         <span className="font-semibold text-gray-900">Telephone Requirement:</span> You must register with a valid mobile number that is reachable via WhatsApp.
                     </li>
                     <li>
-                        <span className="font-semibold text-gray-900">Academic Level Diversity:</span> Each team must include members from at least <strong>three different academic levels</strong>. A maximum of 3 members can be from the same level, and the remaining 2 must be from two other different levels.
+                        <span className="font-semibold text-gray-900">Academic Level Diversity:</span>Each team must include members from at least <strong>three different academic levels</strong>. A maximum of 2 members can be from the same level.
                         <ul className="list-disc ml-6 mt-2 space-y-1">
                             <li><strong>Level 0:</strong> Batch 9</li>
                             <li><strong>Level 1:</strong> Batch 8</li>
@@ -97,6 +101,9 @@ export default function GuideLines() {
                             <li><strong>Level 3:</strong> Batch 6</li>
                             <li><strong>Level 4:</strong> Batch 5</li>
                         </ul>
+                        <p className="mt-2 text-gray-700">
+                            <strong>Example:</strong> 2 members from Level 2, 2 members from Level 3, and 1 member from Level 1.
+                        </p>
                     </li>
                     <li>
                         <span className="font-semibold text-gray-900">Gender Ratio:</span> Teams must follow either a <strong>2:3 or 3:2</strong> ratio of boys to girls (or vice versa).
