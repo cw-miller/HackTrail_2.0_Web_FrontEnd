@@ -20,7 +20,7 @@ export default function Team(props) {
 
     const Members = props.members.map((mem, idx) => (
         <tr className="border-b-[1px] border-green-400" key={idx}>
-            <td className="p-2">{mem.name.split(" ")[0]}</td>
+            <td className="p-2">{mem.name.split(/[ .]+/).find(word => word.length > 1)}</td>
             <td className="p-2">{mem.tg}</td>
             <td className="p-2">{mem.level}</td>
             <td className="p-2">{mem.gender}</td>
