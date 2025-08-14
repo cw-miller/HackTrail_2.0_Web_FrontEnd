@@ -30,7 +30,7 @@ export default function RegisterTeam() {
     useEffect(() => {
         fetchTeams()
             .then(data => {
-                const teamIds = data.map(team => team.team_id_);
+                const teamIds = data.map(team => team.team_id);
                 setRegisteredTeamIds(teamIds);
             })
             .catch(err => {
@@ -137,11 +137,10 @@ export default function RegisterTeam() {
                     disabled={members.length < 3 || isRegistering}
                     type="button"
                     onClick={handleRegisterTeam}
-                    className={`cursor-pointer px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${
-                        members.length < 3 || isRegistering
+                    className={`cursor-pointer px-6 py-3 text-white font-semibold rounded-lg shadow transition duration-300 ${members.length < 3 || isRegistering
                             ? "bg-gray-400 cursor-not-allowed"
                             : "bg-green-600 hover:bg-green-700"
-                    }`}
+                        }`}
                 >
                     {isRegistering ? "Registering..." : "Register Team"}
                 </button>
