@@ -20,10 +20,10 @@ export default function Team(props) {
 
     const Members = props.members.map((mem, idx) => (
         <tr className="border-b-[1px] border-green-400" key={idx}>
-            <td className="p-2">{mem.name.split(/[ .]+/).find(word => word.length > 1)}</td>
-            <td className="p-2">{mem.tg}</td>
-            <td className="p-2">{mem.level}</td>
-            <td className="p-2">{mem.gender}</td>
+            <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">{mem.name.split(/[ .]+/).find(word => word.length > 1)}</td>
+            <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">{mem.tg}</td>
+            <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">{mem.level}</td>
+            <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">{mem.gender}</td>
         </tr>
     ));
 
@@ -32,10 +32,10 @@ export default function Team(props) {
     for (let i = 0; i < 5 - props.members.length; i++) {
         EmpSlots.push(
             <tr className="text-gray-400 border-b-[1px] border-green-400" key={i}>
-                <td className="p-2">Empty</td>
-                <td className="p-2">Empty</td>
-                <td className="p-2">Empty</td>
-                <td className="p-2">Empty</td>
+                <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">Empty</td>
+                <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">Empty</td>
+                <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">Empty</td>
+                <td className="px-1 py-2 md:px-2 md:py-2 text-[12.5px]">Empty</td>
             </tr>
         )
     }
@@ -62,13 +62,13 @@ export default function Team(props) {
                 <button onClick={handleEdit} className="flex-1 px-4 py-2 bg-gray-600 text-white text-sm rounded hover:bg-gray-700 transition cursor-pointer" >Edit</button>
                 <button onClick={handleDelete} className="flex-1 px-4 py-2 mx-3.5 bg-red-600 text-white text-sm rounded hover:bg-red-700 transition cursor-pointer" >Delete</button>
             </div>}
-            <table className="w-full text-center rounded-md shadow shadow-green-100 bg-green-100 overflow-hidden">
+            <table className="w-full table-auto text-center rounded-md shadow shadow-green-100 bg-green-100 overflow-hidden">
                 <thead className="uppercase text-white text-sm">
                     <tr className=" bg-green-600 ">
-                        <th className="p-2 border border-white-300">Name</th>
-                        <th className="p-2 border border-white-300">TG_Number</th>
-                        <th className="p-2 border border-white-300">Level</th>
-                        <th className="p-2 border border-white-300">Gender</th>
+                        <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300 text-[12.5px]">Name</th>
+                        <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300 text-[12.5px]">TG_Number</th>
+                        <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300 text-[12.5px]">Level</th>
+                        <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300 text-[12.5px]">Gender</th>
                     </tr>
                 </thead>
                 <tbody className="text-sm">
@@ -76,7 +76,7 @@ export default function Team(props) {
                     {EmpSlots}
                 </tbody>
             </table>
-            <div className="flex items-center justify-between mt-4">
+            <div className="flex items-center justify-between mt-4 md:text-base text-[14px]">
                 {leader && (
                     <div className="flex flex-col items-start space-y-1">
                         <p className="font-semibold">Leader: {leader.name}</p>

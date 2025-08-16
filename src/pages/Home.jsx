@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import StatsPanel from "../components/StatsPanel"
-import { ClockIcon, CurrencyDollarIcon, UsersIcon } from "@heroicons/react/24/outline";
+import { ClockIcon, CurrencyDollarIcon, UsersIcon, CalendarIcon } from "@heroicons/react/24/outline";
+import TimeCounter from "../components/TimeCounter";
 
 export default function Home() {
     const navigate = useNavigate();
@@ -23,6 +24,11 @@ export default function Home() {
         },
     ];
 
+    const REGISTRATION_DATE = new Date("2025-08-22T18:00:00");
+    const NOW_IN_MS = Date.now();
+
+    const dateTimeTillRegistration = NOW_IN_MS + (REGISTRATION_DATE - NOW_IN_MS);
+    
     return (
         <div className="mt-16">
             <section className="flex md:flex-row flex-col">
@@ -44,12 +50,25 @@ export default function Home() {
                     className="w-full h-48 object-cover sm:h-screen sm:w-4/12"
                 />
             </section>
-            <section className="bg-gradient-to-r from-green-900 to-black py-20">
+            <section className="bg-gradient-to-r from-green-900 to-black py-20 ">
                 <div className="w-11/12 max-w-4xl mx-auto text-center text-white">
-                    <h2 className="text-4xl font-bold mb-4">Coming Soon</h2>
-                    <p className="text-lg text-green-100">
-                        Stay tuned for exciting updates and announcements about HackTrail 2.0.
-                    </p>
+                        <TimeCounter targetDate={dateTimeTillRegistration} />
+                    <div className="mt-6 md:mt-12 space-y-2.5 md:space-y-4 font-clock text-gray-900 px-6 py-8 bg-white/80 backdrop-blur-3xl rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15">
+                        
+                        <h3 className="text-xl md:text-2xl font-semibold mb-2">Event Schedule</h3>
+                        <ul className="list-inside space-y-2 text-xs md:text-base">
+                            <li>
+                                <span className="font-semibold">22nd August, Friday:</span> 6:00 PM onwards
+                            </li>
+                            <li>
+                                <span className="font-semibold">23rd August, Saturday:</span> Until 1:00 PM
+                            </li>
+                        </ul>
+                        <h3 className="text-xl md:text-2xl font-semibold mb-2">Venue</h3>
+                        <p className="text-xs md:text-base">Faculty New Canteen Premises</p>
+
+                    </div>
+
                 </div>
             </section>
             <section className="py-20">
