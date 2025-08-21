@@ -1,4 +1,53 @@
 export default function GuideLines() {
+
+    const criteria = [
+        {
+            Criteria_ID: "C1",
+            Description: "Problem Understanding & Solution Relevance",
+            Evaluation_method: "Ideation presentation",
+            Proportion: "20%"
+        },
+        {
+            Criteria_ID: "C2",
+            Description: "Functionality",
+            Evaluation_method: "Final product evaluation",
+            Proportion: "40%"
+        },
+        {
+            Criteria_ID: "C3",
+            Description: "Usability & UI/UX",
+            Evaluation_method: "Final product evaluation",
+            Proportion: "10%"
+        },
+        {
+            Criteria_ID: "C4",
+            Description: "Technical Implementation",
+            Evaluation_method: "Code evaluation and viva",
+            Proportion: "10%"
+        },
+        {
+            Criteria_ID: "C5",
+            Description: "Presentation & Demo",
+            Evaluation_method: "Final product presentation and demonstration",
+            Proportion: "10%"
+        },
+        {
+            Criteria_ID: "C6",
+            Description: "Team Activities",
+            Evaluation_method: "Team contribution and collaboration evaluation",
+            Proportion: "10%"
+        }
+    ]
+
+    const colors = [
+        "#ff4c4c",
+        "#ff9933",
+        "#ffd933",
+        "#33cc33",
+        "#3399ff",
+        "#cc33ff"
+    ];
+
     return (
         <div className="w-11/12 mx-auto mt-30 mb-20">
             <h2 className="text-3xl font-bold mb-8 text-center text-gray-900">HackTrail 2.0 Guidelines</h2>
@@ -36,7 +85,78 @@ export default function GuideLines() {
                 </ul>
             </section>
 
-            {/* About Registration */}
+            {/* Evaluation Criteria */}
+            <section className="bg-green-50 rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 p-6 mb-12">
+                <h3 className="text-2xl font-semibold mb-4 text-gray-900">Evaluation Criteria</h3>
+                {/* <img src={criteria} alt="criteria-table" /> */}
+                <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <svg className="w-full md:w-1/2" viewBox="0 0 25 25" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" style={{ fontFamily: "Arial, sans-serif", fontSize: "2px" }}>
+                        <circle r={10} cx={12} cy={13} fill="white" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[0]}
+                            strokeWidth={10}
+                            strokeDasharray="6.28 31.4"
+                            strokeDashoffset={0}
+                            transform="rotate(-90) translate(-24 0)" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[1]}
+                            strokeWidth={10}
+                            strokeDasharray="12.56 31.4"
+                            strokeDashoffset={-6.28}
+                            transform="rotate(-90) translate(-24 0)" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[2]}
+                            strokeWidth={10}
+                            strokeDasharray="3.14 31.4"
+                            strokeDashoffset={-18.84}
+                            transform="rotate(-90) translate(-24 0)" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[3]}
+                            strokeWidth={10}
+                            strokeDasharray="3.14 31.4"
+                            strokeDashoffset={-22.0}
+                            transform="rotate(-90) translate(-24 0)" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[4]}
+                            strokeWidth={10}
+                            strokeDasharray="3.14 31.4"
+                            strokeDashoffset={-25.14}
+                            transform="rotate(-90) translate(-24 0)" />
+
+                        <circle r={5} cx={12} cy={13} fill="transparent"
+                            stroke={colors[5]}
+                            strokeWidth={10}
+                            strokeDasharray="3.14 31.4"
+                            strokeDashoffset={-28.28}
+                            transform="rotate(-90) translate(-24 0)" />
+                    </svg>
+                    <table className="w-full md:w-3/4 table-auto text-center rounded-md shadow shadow-green-100 bg-white overflow-hidden">
+                        <thead className="uppercase text-white text-sm">
+                            <tr className=" bg-green-600 ">
+                                <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300">Criteria</th>
+                                <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300">Description</th>
+                                <th className="px-1 py-2 md:px-2 md:py-2 border border-white-300">Evaluation</th>
+                            </tr>
+                        </thead>
+                        <tbody className="text-sm">
+                            {criteria.map((cr_, idx) => {
+                                return (
+                                    <tr className="border-b-[1px] border-green-400">
+                                        <td className="px-1 py-2 md:px-2 md:py-2 border border-green-300">   <div className={`rounded-full w-4 h-4 mx-auto`} style={{ backgroundColor: colors[idx] }}></div></td>
+                                        <td className="px-1 py-2 md:px-2 md:py-2 border border-green-300">{cr_.Description}</td>
+                                        <td className="px-1 py-2 md:px-2 md:py-2 border border-green-300">{cr_.Evaluation_method}</td>
+                                    </tr>
+                                )
+                            })}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
             <section className="bg-green-50 rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15 p-6 mb-12">
                 <h3 className="text-2xl font-semibold mb-4 text-gray-900">Individual Registration</h3>
                 <ul className="list-decimal space-y-3 text-gray-800 ml-5">
@@ -163,7 +283,6 @@ export default function GuideLines() {
                     </p>
                 </div>
             </section>
-
 
         </div>
     );
