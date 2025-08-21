@@ -5,7 +5,7 @@ export default function Agenda() {
         { time: "", activity: "Display Advertisement (Pixel Computers, Certix, deko-outlets)" },
         { time: "06:00:00", activity: "Opening Ceremony" },
         { time: "", activity: "Welcome Speech (President)" },
-        { time: "06:10:00", activity: "Guest's Speech" },
+        { time: "06:10:00", activity: "Chief Guest's Speech" },
         { time: "06:30:00", activity: "1- Introduction" },
         { time: "", activity: "2- Rules and Regulations" },
         { time: "", activity: "3- Information Regarding Phases" },
@@ -22,7 +22,6 @@ export default function Agenda() {
         { time: "12:15:00", activity: "Announce Winners" },
         { time: "", activity: "Sponsorship shoutouts (yadia, D.V.S computer, deko-outlets, Certix, A plus computers, Pixel Computers)" },
         { time: "12:20:00", activity: "Prize Giving" },
-        { time: "12:30:00", activity: "Chief Guest's Speech" },
         { time: "12:50:00", activity: "Thank You Speech (Vice-President)" },
         { time: "13:00:00", activity: "The End" },
     ];
