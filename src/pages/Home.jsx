@@ -28,7 +28,7 @@ export default function Home() {
     const NOW_IN_MS = Date.now();
 
     const dateTimeTillRegistration = NOW_IN_MS + (REGISTRATION_DATE - NOW_IN_MS);
-    
+
     return (
         <div className="mt-16">
             <section className="flex md:flex-row flex-col">
@@ -52,9 +52,9 @@ export default function Home() {
             </section>
             <section className="bg-gradient-to-r from-green-900 to-black py-20 ">
                 <div className="w-11/12 max-w-4xl mx-auto text-center text-white">
-                        <TimeCounter targetDate={dateTimeTillRegistration} />
+                    <TimeCounter targetDate={dateTimeTillRegistration} />
                     <div className="mt-6 md:mt-12 space-y-2.5 md:space-y-4 font-clock text-gray-900 px-6 py-8 bg-white/80 backdrop-blur-3xl rounded-md border-[1.5px] border-green-600 shadow-lg shadow-green-800/15">
-                        
+
                         <h3 className="text-xl md:text-2xl font-semibold mb-2">Event Schedule</h3>
                         <ul className="list-inside space-y-2 text-xs md:text-base">
                             <li>
@@ -66,9 +66,13 @@ export default function Home() {
                         </ul>
                         <h3 className="text-xl md:text-2xl font-semibold mb-2">Venue</h3>
                         <p className="text-xs md:text-base">Faculty New Canteen Premises</p>
-
                     </div>
-
+                    <button
+                        onClick={() => navigate("/agenda")}
+                        className="cursor-pointer mt-10 px-8 py-4 text-lg bg-gradient-to-r from-black to-green-900 border-2 border-white text-white font-semibold rounded-xl transform hover:scale-105 transition duration-300 shadow-2xl"
+                    >
+                        Check Agenda
+                    </button>
                 </div>
             </section>
             <section className="py-20">

@@ -41,12 +41,13 @@ export default function NavBar() {
                         className="w-10 md:w-16 object-contain"
                     />
                 </div>
-                <div className="hidden w-3/5 md:flex justify-between items-center">
+                <div className="hidden w-[63%] md:flex justify-between items-center">
                     <ul className="flex gap-4 font-medium text-gray-800">
                         {!isAuthenticated && <><NavLink to="/"><li className="cursor-pointer hover:text-green-600 transition">Home</li></NavLink>
                             <NavLink to="/teams"><li className="cursor-pointer hover:text-green-600 transition">Teams</li></NavLink></>}
                         {isAuthenticated && <NavLink to="/dashboard"><li className="cursor-pointer hover:text-green-600 transition">Dashboard</li></NavLink>}
                         <NavLink to="/guidelines"><li className="cursor-pointer hover:text-green-600 transition">Guidelines</li></NavLink>
+                        <NavLink to="/agenda"><li className="cursor-pointer hover:text-green-600 transition">Agenda</li></NavLink>
                     </ul>
                     {isAuthenticated ? <button onClick={logout} className="cursor-pointer bg-gray-900 px-4 py-2 text-xs rounded-md text-white uppercase tracking-wide hover:bg-green-600 transition">
                         logout
@@ -64,6 +65,7 @@ export default function NavBar() {
                             <NavLink onClick={toggelMenu} to="/teams"><li className="cursor-pointer hover:text-green-600 transition">Teams</li></NavLink></>}
                         {isAuthenticated && <NavLink onClick={toggelMenu} to="/dashboard"><li className="cursor-pointer hover:text-green-600 transition">Dashboard</li></NavLink>}
                         <NavLink onClick={toggelMenu} to="/guidelines"><li className="cursor-pointer hover:text-green-600 transition">Guidelines</li></NavLink>
+                        <NavLink to="/agenda"><li className="cursor-pointer hover:text-green-600 transition">Agenda</li></NavLink>
                     </ul>
                     {isAuthenticated ? <button onClick={logout} className="cursor-pointer bg-gray-900 px-4 py-2 text-xs rounded-md text-white uppercase tracking-wide hover:bg-green-600 transition">
                         logout

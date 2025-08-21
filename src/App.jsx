@@ -12,6 +12,7 @@ import NotFound from './components/NotFound'
 import ProtectedRoute from './components/ProtectedRoute'
 import { useAuth } from './hooks/AuthContext'
 import GuideLines from './pages/GuideLines'
+import Agenda from './pages/Agenda'
 
 export default function App() {
 
@@ -33,7 +34,8 @@ export default function App() {
           <Route path='dashboard' element={<AdminDashboard />} />
           <Route path='update_team/:id' element={<UpdateTeam />} />
         </Route>
-        <Route path='guidelines' element={<GuideLines /> } />
+        <Route path='guidelines' element={<GuideLines />} />
+        <Route path='agenda' element={<Agenda />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     )
